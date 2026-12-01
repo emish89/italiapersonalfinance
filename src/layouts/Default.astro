@@ -32,6 +32,7 @@ const publishedTime = pubDate ? new Date(pubDate) : new Date();
   <script is:inline>
     window.dataLayer = window.dataLayer || [];
     function gtag() {
+      // biome-ignore lint/complexity/noArguments: gtag.js requires the Arguments object, an array breaks it
       dataLayer.push(arguments);
     }
     gtag('js', new Date());

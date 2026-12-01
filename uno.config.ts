@@ -1,5 +1,4 @@
 import {
-  type Awaitable,
   defineConfig,
   presetIcons,
   presetTypography,
@@ -12,9 +11,7 @@ export default defineConfig({
     presetIcons({
       collections: {
         logos: () =>
-          import('@iconify-json/logos/icons.json').then(
-            (i) => i.default,
-          ) as Awaitable<any>,
+          import('@iconify-json/logos/icons.json').then((i) => i.default),
         uil: () =>
           import('@iconify-json/uil/icons.json').then((l) => l.default),
       },

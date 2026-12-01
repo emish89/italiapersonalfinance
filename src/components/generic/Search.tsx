@@ -1,7 +1,8 @@
+import type { CollectionEntry } from 'astro:content';
 import MiniSearch from 'minisearch';
 import { useState } from 'react';
 
-const Search: React.FC<{ searchList: Record<string, any>[] }> = ({
+const Search: React.FC<{ searchList: CollectionEntry<'blog'>[] }> = ({
   searchList,
 }) => {
   const miniSearch = new MiniSearch({
@@ -49,17 +50,16 @@ const Search: React.FC<{ searchList: Record<string, any>[] }> = ({
       )}
 
       <ul className='list-none'>
-        {posts &&
-          posts.map((post) => (
-            <li className='py-2 brutal-card poppins' key={post?.id}>
-              <a href={`/blog/${post.id}`}>
-                <p className='text-lg md:text-xl hover:underline underline-offset-2'>
-                  {post.data.title}
-                </p>
-                <p className='text-sm text-gray-800'>{post.data.description}</p>
-              </a>
-            </li>
-          ))}
+        {posts?.map((post) => (
+          <li className='py-2 brutal-card poppins' key={post?.id}>
+            <a href={`/blog/${post.id}`}>
+              <p className='text-lg md:text-xl hover:underline underline-offset-2'>
+                {post.data.title}
+              </p>
+              <p className='text-sm text-gray-800'>{post.data.description}</p>
+            </a>
+          </li>
+        ))}
       </ul>
     </div>
   );

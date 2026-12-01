@@ -1,6 +1,8 @@
 ---
+import type { CollectionEntry } from 'astro:content';
+
 interface Props {
-  content: any;
+  content: CollectionEntry<'blog'>['data'];
   minutesRead: number;
   lastModified: string;
 }

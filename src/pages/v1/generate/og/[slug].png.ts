@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import { Resvg, type ResvgRenderOptions } from '@resvg/resvg-js';
+import type { APIContext, InferGetStaticPropsType } from 'astro';
 import satori from 'satori';
 import { html as toReactElement } from 'satori-html';
 
@@ -20,7 +21,9 @@ export function getStaticPaths() {
   }));
 }
 
-export const GET = async ({ props }: any) => {
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+export const GET = async ({ props }: APIContext<Props>) => {
   const title = props.title.trim() ?? 'Blogpost';
   const description = props.description ?? null;
   const html = toReactElement(`
@@ -42,7 +45,8 @@ export const GET = async ({ props }: any) => {
   </div>
   `);
 
-  const svg = await satori(html as any, {
+  // satori-html returns a VNode: satori renders it, but its type is not a ReactNode
+  const svg = await satori(html as unknown as Parameters<typeof satori>[0], {
     fonts: [
       {
         name: 'Inter Latin',

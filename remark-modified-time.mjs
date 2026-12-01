@@ -1,7 +1,7 @@
-import { execSync } from 'child_process';
+import { execSync } from 'node:child_process';
 
 export function remarkModifiedTime() {
-  return (tree, vfile) => {
+  return (_tree, vfile) => {
     const filepath = vfile.history[0]; // Filepath should still be accessible
     try {
       const result = execSync(`git log -1 --pretty="format:%cI" ${filepath}`);

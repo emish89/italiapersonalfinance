@@ -1,6 +1,8 @@
 ---
+import type { MarkdownHeading } from 'astro';
+
 interface Props {
-  headings: Array<Object>;
+  headings: MarkdownHeading[];
 }
 
 const { headings } = Astro.props;
@@ -21,7 +23,7 @@ const { headings } = Astro.props;
   <nav class='hidden lg:block sticky top-6 pr-3'>
     <ul>
       {
-        headings.map((heading: any) => (
+        headings.map((heading) => (
           <li class='py-1 sidemenu-element'>
             {[...Array(heading.depth - 1)].map((_, _i) => (
               <span class='inline-block w-4' />
