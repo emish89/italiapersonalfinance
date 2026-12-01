@@ -8,7 +8,8 @@ const __dirname = path.dirname(__filename);
 // Configuration
 const BASE_DIR = path.resolve(__dirname, '..');
 const OUTPUT_FILE = path.join(BASE_DIR, 'public', 'ipf-wiki-knowledge-base.md');
-const EXTENSIONS = ['.md', '.mdx', '.mermaid'];
+const EXTENSIONS = ['.md', '.mdx'];
+const PERCORSO_FILE = path.join(BASE_DIR, 'src', 'data', 'percorso.json');
 const EXCLUDE_DIRS = [
   'node_modules',
   '.git',
@@ -48,6 +49,29 @@ function getFiles(dir, fileList = []) {
   return fileList;
 }
 
+// The step-by-step path shown at /percorso, as Markdown for the knowledge base
+function percorsoToMarkdown() {
+  const { levels } = JSON.parse(fs.readFileSync(PERCORSO_FILE, 'utf8'));
+  let markdown =
+    '# Da dove inizio? Il percorso IPF\n\n' +
+    'Pagina: https://www.italiapersonalfinance.it/percorso\n';
+  levels.forEach((level, index) => {
+    markdown += `\n## Livello ${index} - ${level.title}: ${level.tagline}\n\n`;
+    for (const step of level.steps) {
+      const prefix = step.milestone
+        ? 'Traguardo: '
+        : step.optional
+          ? '(Opzionale) '
+          : '';
+      const links = (step.links ?? [])
+        .map((link) => `[${link.label}](${link.url})`)
+        .join(', ');
+      markdown += `- ${prefix}${step.text}${links ? ` Approfondisci: ${links}` : ''}\n`;
+    }
+  });
+  return markdown;
+}
+
 function mergeFiles() {
   console.log('Searching for files...');
   const allFiles = getFiles(BASE_DIR);
@@ -71,15 +95,11 @@ function mergeFiles() {
 
     content += `\n\n--- FILE: ${relativePath} ---\n\n`;
 
-    // Wrap mermaid files in code blocks
-    if (path.extname(file) === '.mermaid') {
-      content += '```mermaid\n';
-      content += fileContent;
-      content += '\n```\n';
-    } else {
-      content += fileContent;
-    }
+    content += fileContent;
   });
+
+  content += `\n\n--- FILE: ${path.relative(BASE_DIR, PERCORSO_FILE)} ---\n\n`;
+  content += percorsoToMarkdown();
 
   fs.writeFileSync(OUTPUT_FILE, content);
   console.log(`\nSuccessfully merged into: ${OUTPUT_FILE}`);

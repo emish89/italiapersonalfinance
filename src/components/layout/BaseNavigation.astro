@@ -4,8 +4,9 @@ interface Props {
 }
 
 const navigationItems = [
-  { name: 'Home', url: '/' },
-  { name: 'Blog', url: '/blog/' },
+  { name: 'Home', url: '/', desktopOnly: false },
+  { name: 'Blog', url: '/blog/', desktopOnly: false },
+  { name: 'Percorso', url: '/percorso', desktopOnly: true },
 ];
 
 const socialIcons = [
@@ -45,7 +46,9 @@ const { pageTitle } = Astro.props;
     <ul class='flex gap-8 poppins'>
       {
         navigationItems.map((item) => (
-          <li>
+          <li
+            class={item.desktopOnly ? 'hidden md:inline-block' : 'inline-block'}
+          >
             <a
               class='text-lg font-medium hover:text-green hover:underline transition-all duration-150 ease-in-out'
               href={item.url}
