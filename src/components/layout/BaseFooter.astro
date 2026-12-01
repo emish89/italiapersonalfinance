@@ -9,6 +9,7 @@ const { backToTop = false } = Astro.props;
 {
   backToTop && (
     <button
+      type='button'
       name='Torna in cima'
       aria-label='Torna in cima'
       class:list={[
@@ -17,6 +18,7 @@ const { backToTop = false } = Astro.props;
       ]}
     >
       <svg
+        aria-hidden='true'
         xmlns='http://www.w3.org/2000/svg'
         fill='none'
         height='100%'

@@ -32,7 +32,8 @@ export const GET: APIRoute = async () => {
   </div>
   `);
 
-  const svg = await satori(html as any, {
+  // satori-html returns a VNode: satori renders it, but its type is not a ReactNode
+  const svg = await satori(html as unknown as Parameters<typeof satori>[0], {
     fonts: [
       {
         name: 'Inter Latin',

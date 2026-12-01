@@ -1,6 +1,8 @@
 ---
+import type { CollectionEntry } from 'astro:content';
+
 interface Props {
-  content: any;
+  content: CollectionEntry<'blog'>['data'];
   minutesRead: number;
   lastModified: string;
 }
@@ -23,7 +25,10 @@ const pubDate = new Date(content.pubDate).toLocaleString('it', timeFormat);
 ---
 
 <article class='prose prose-slate w-sm md:w-prose poppins'>
-  <a href='javascript: history.back()' title='Back page'
+  <a
+    href='/blog/'
+    title='Back page'
+    onclick='if (history.length > 1) { history.back(); return false; }'
     >&larr; Torna alla pagina precedente</a
   >
   <p class='text-slate text-sm md:text-base'>
@@ -51,7 +56,10 @@ const pubDate = new Date(content.pubDate).toLocaleString('it', timeFormat);
       lastModifiedDate
     }
   </p>
-  <a href='javascript: history.back()' title='Back page'
+  <a
+    href='/blog/'
+    title='Back page'
+    onclick='if (history.length > 1) { history.back(); return false; }'
     >&larr; Torna alla pagina precedente</a
   >
 </article>

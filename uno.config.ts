@@ -1,9 +1,8 @@
 import {
   defineConfig,
   presetIcons,
-  presetWind,
   presetTypography,
-  type Awaitable,
+  presetWind,
 } from 'unocss';
 
 export default defineConfig({
@@ -12,9 +11,7 @@ export default defineConfig({
     presetIcons({
       collections: {
         logos: () =>
-          import('@iconify-json/logos/icons.json').then(
-            (i) => i.default,
-          ) as Awaitable<any>,
+          import('@iconify-json/logos/icons.json').then((i) => i.default),
         uil: () =>
           import('@iconify-json/uil/icons.json').then((l) => l.default),
       },
