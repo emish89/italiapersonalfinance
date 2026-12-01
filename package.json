@@ -17,42 +17,48 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/mdx": "^6.0.0",
-    "@astrojs/partytown": "2.1.7",
-    "@astrojs/react": "^5.0.3",
-    "@astrojs/rss": "4.0.19",
-    "@astrojs/sitemap": "3.7.4",
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/partytown": "2.1.9",
+    "@astrojs/react": "^7.1.9",
+    "@astrojs/rss": "4.0.20",
+    "@astrojs/sitemap": "3.7.7",
     "@eliancodes/brutal-ui": "1.0.0",
-    "@types/react": "19.3.0",
+    "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "@unocss/astro": "66.4.2",
-    "astro": "^6.1.5",
+    "@unocss/astro": "66.13.0",
+    "astro": "^7.4.14",
     "astro-font": "1.2.0",
     "fuse.js": "7.5.0",
     "mdast-util-to-string": "4.0.0",
     "minisearch": "7.2.0",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
     "reading-time": "1.5.0",
-    "satori": "0.33.4",
+    "satori": "0.64.3",
     "satori-html": "0.3.2"
   },
   "devDependencies": {
-    "@iconify-json/logos": "1.2.14",
+    "@iconify-json/logos": "1.2.21",
     "@iconify-json/uil": "1.2.3",
     "@resvg/resvg-js": "2.6.2",
-    "@typescript-eslint/eslint-plugin": "8.70.0",
-    "@typescript-eslint/parser": "8.70.0",
-    "@unocss/reset": "66.4.2",
+    "@typescript-eslint/eslint-plugin": "8.74.0",
+    "@typescript-eslint/parser": "8.74.0",
+    "@unocss/reset": "66.13.0",
     "eslint": "9.39.5",
     "eslint-plugin-astro": "1.7.0",
     "eslint-plugin-jsx-a11y": "6.10.2",
     "eslint-plugin-react": "7.37.5",
-    "globals": "^17.4.0",
-    "prettier": "3.9.7",
+    "globals": "^17.15.0",
+    "prettier": "3.10.1",
     "prettier-config-standard": "7.0.0",
     "prettier-plugin-astro": "0.14.1",
-    "sharp": "0.35.4",
-    "unocss": "66.4.2"
+    "sharp": "0.35.6",
+    "unocss": "66.13.0"
+  },
+  "overrides": {
+    "@eliancodes/brutal-ui": {
+      "astro": "$astro"
+    }
   }
 }
