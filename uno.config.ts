@@ -1,9 +1,9 @@
 import {
+  type Awaitable,
   defineConfig,
   presetIcons,
-  presetWind,
   presetTypography,
-  type Awaitable,
+  presetWind,
 } from 'unocss';
 
 export default defineConfig({

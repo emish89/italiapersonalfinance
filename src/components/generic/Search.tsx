@@ -1,5 +1,5 @@
-import { useState } from 'react';
 import MiniSearch from 'minisearch';
+import { useState } from 'react';
 
 const Search: React.FC<{ searchList: Record<string, any>[] }> = ({
   searchList,

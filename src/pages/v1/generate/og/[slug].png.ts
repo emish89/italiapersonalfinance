@@ -1,5 +1,5 @@
-import { Resvg, type ResvgRenderOptions } from '@resvg/resvg-js';
 import { getCollection } from 'astro:content';
+import { Resvg, type ResvgRenderOptions } from '@resvg/resvg-js';
 import satori from 'satori';
 import { html as toReactElement } from 'satori-html';
 

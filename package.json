@@ -14,7 +14,10 @@
     "prebuild": "node scripts/merge-content.mjs",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "check": "biome check ."
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.3.10",
@@ -39,20 +42,11 @@
     "satori-html": "0.3.2"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.9",
     "@iconify-json/logos": "1.2.21",
     "@iconify-json/uil": "1.2.3",
     "@resvg/resvg-js": "2.6.2",
-    "@typescript-eslint/eslint-plugin": "8.74.0",
-    "@typescript-eslint/parser": "8.74.0",
     "@unocss/reset": "66.13.0",
-    "eslint": "9.39.5",
-    "eslint-plugin-astro": "1.7.0",
-    "eslint-plugin-jsx-a11y": "6.10.2",
-    "eslint-plugin-react": "7.37.5",
-    "globals": "^17.15.0",
-    "prettier": "3.10.1",
-    "prettier-config-standard": "7.0.0",
-    "prettier-plugin-astro": "^1.1.2",
     "sharp": "0.35.6",
     "unocss": "66.13.0"
   },

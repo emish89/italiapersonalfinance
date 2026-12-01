@@ -1,6 +1,6 @@
 ---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
 import BlogPost from '@layouts/BlogPost.astro';
-import { getCollection, render, type CollectionEntry } from 'astro:content';
 
 export async function getStaticPaths() {
   const blogEntries = await getCollection('blog');

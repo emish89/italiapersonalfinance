@@ -9,14 +9,21 @@ const __dirname = path.dirname(__filename);
 const BASE_DIR = path.resolve(__dirname, '..');
 const OUTPUT_FILE = path.join(BASE_DIR, 'public', 'ipf-wiki-knowledge-base.md');
 const EXTENSIONS = ['.md', '.mdx', '.mermaid'];
-const EXCLUDE_DIRS = ['node_modules', '.git', 'dist', '.astro', '.github', '.vscode'];
+const EXCLUDE_DIRS = [
+  'node_modules',
+  '.git',
+  'dist',
+  '.astro',
+  '.github',
+  '.vscode',
+];
 const EXCLUDE_FILES = [
   'CODE_OF_CONDUCT.md',
   'SECURITY.md',
   'CONTRIBUTING.md',
   'README.md',
   'old-wiki.mdx',
-  'ipf-wiki-knowledge-base.md'
+  'ipf-wiki-knowledge-base.md',
 ];
 
 function getFiles(dir, fileList = []) {
@@ -30,7 +37,10 @@ function getFiles(dir, fileList = []) {
         getFiles(filePath, fileList);
       }
     } else {
-      if (EXTENSIONS.includes(path.extname(file)) && !EXCLUDE_FILES.includes(file)) {
+      if (
+        EXTENSIONS.includes(path.extname(file)) &&
+        !EXCLUDE_FILES.includes(file)
+      ) {
         fileList.push(filePath);
       }
     }
@@ -40,7 +50,7 @@ function getFiles(dir, fileList = []) {
 
 function mergeFiles() {
   console.log('Searching for files...');
-  let allFiles = getFiles(BASE_DIR);
+  const allFiles = getFiles(BASE_DIR);
   console.log(`Found ${allFiles.length} files.`);
 
   // Ordina i file: new-wiki.mdx come indice principale (primo posto), il resto in ordine alfabetico
@@ -56,11 +66,11 @@ function mergeFiles() {
   allFiles.forEach((file) => {
     const relativePath = path.relative(BASE_DIR, file);
     console.log(`Processing: ${relativePath}`);
-    
+
     const fileContent = fs.readFileSync(file, 'utf8');
-    
+
     content += `\n\n--- FILE: ${relativePath} ---\n\n`;
-    
+
     // Wrap mermaid files in code blocks
     if (path.extname(file) === '.mermaid') {
       content += '```mermaid\n';

@@ -1,9 +1,9 @@
+import { toString as mdastToString } from 'mdast-util-to-string';
 import getReadingTime from 'reading-time';
-import { toString } from 'mdast-util-to-string';
 
 export function remarkReadingTime() {
-  return function (tree, vfile) {
-    const textOnPage = toString(tree);
+  return (tree, vfile) => {
+    const textOnPage = mdastToString(tree);
     const readingTime = getReadingTime(textOnPage);
 
     // Add `minutesRead` to frontmatter (via VFile)
