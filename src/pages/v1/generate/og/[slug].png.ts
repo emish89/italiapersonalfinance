@@ -24,18 +24,18 @@ export const GET = async ({ props }: any) => {
   const title = props.title.trim() ?? 'Blogpost';
   const description = props.description ?? null;
   const html = toReactElement(`
-  <div style="background-color: white; display: flex; flex-direction: column; height: 100%; padding: 3rem; width: 100%">
-    <div style="display:flex; height: 100%; width: 100%; background-color: white; border: 6px solid black; border-radius: 0.5rem; padding: 2rem; filter: drop-shadow(6px 6px 0 rgb(0 0 0 / 1));">
-      <div style="display: flex; flex-direction: column; justify-content: space-between; width: 100%; filter: drop-shadow()">
+  <div style="background-color: white; display: flex; flex-direction: column; height: 100%; padding: 3rem; width: 100%; box-sizing: border-box">
+    <div style="display:flex; height: 100%; width: 100%; background-color: white; border: 6px solid black; border-radius: 0.5rem; padding: 2rem; box-sizing: border-box; filter: drop-shadow(6px 6px 0 rgb(0 0 0 / 1));">
+      <div style="display: flex; flex-direction: column; justify-content: space-between; width: 100%">
         <div style="display: flex; justify-content: space-between;">
-          <div style="display: flex; flex-direction: column; gap: 0.75rem;">
-            <p style="font-size: 48px;">IPF</p>
-            <p style="font-size: 38px;">${title}</p>
+          <div style="display: flex; flex-direction: column; gap: 1.75rem;">
+            <p style="font-size: 48px; margin: 0;">IPF</p>
+            <p style="font-size: 38px; margin: 0;">${title}</p>
           </div>
           <img src="https://www.italiapersonalfinance.it/ipf.jpg" style="width: 200px; height: 200px; border: 3px solid black; border-radius: 0.5rem;" />
         </div>
         <div style="display: flex;">
-          <p style="font-size: 24px;">${description}</p>
+          <p style="font-size: 24px; margin: 0;">${description}</p>
         </div>
       </div>
     </div>
