@@ -12,6 +12,10 @@ export default defineConfig({
   // used to generate images
   site: 'https://www.italiapersonalfinance.it/',
   trailingSlash: 'ignore',
+  // short link used in Reddit posts
+  redirects: {
+    '/flowchart': '/percorso',
+  },
   integrations: [
     sitemap(),
     UnoCSS({

@@ -1,0 +1,176 @@
+{
+  "levels": [
+    {
+      "id": "sopravvivenza",
+      "title": "Sopravvivenza",
+      "tagline": "Far quadrare i conti",
+      "color": "#f87171",
+      "steps": [
+        {
+          "text": "L'obiettivo è creare un **cashflow positivo**, quindi avere ingressi mensili superiori alle spese."
+        },
+        {
+          "text": "**È importante iniziare a tracciare le spese**: sapere dove stanno andando i soldi che escono è il primo passo."
+        },
+        {
+          "text": "Il passo successivo è capire se le spese sono ottimizzabili, o se si possono aumentare le entrate.",
+          "links": [
+            {
+              "label": "Consigli di risparmio",
+              "url": "/blog/consigli-risparmio/"
+            }
+          ]
+        },
+        {
+          "optional": true,
+          "text": "Controllare se si ha diritto a qualche bonus statale.",
+          "links": [{ "label": "Lista bonus", "url": "/blog/lista-bonus/" }]
+        },
+        {
+          "optional": true,
+          "text": "Valutare di aumentare le proprie competenze per trovare un lavoro migliore e più remunerato.",
+          "links": [
+            {
+              "label": "r/ItaliaCareerAdvice",
+              "url": "https://www.reddit.com/r/ItaliaCareerAdvice/"
+            }
+          ]
+        },
+        {
+          "optional": true,
+          "text": "Iniziare a creare il fondo di emergenza partendo da **1 mese di spese**, per una minima tranquillità."
+        },
+        {
+          "milestone": true,
+          "text": "Se sei arrivato qui hai raggiunto la **sopravvivenza finanziaria** e puoi pensare ai passi successivi."
+        }
+      ]
+    },
+    {
+      "id": "tutela",
+      "title": "Tutela finanziaria",
+      "tagline": "Proteggersi dagli imprevisti",
+      "color": "#fb923c",
+      "steps": [
+        {
+          "text": "Accumulare i risparmi fino ad avere un **fondo di emergenza** di almeno 3 mesi di spese (fino a 12 in caso di instabilità), per affrontare gli imprevisti con tranquillità.",
+          "links": [
+            {
+              "label": "Fondo di emergenza",
+              "url": "/blog/investimenti-liquidi/"
+            }
+          ]
+        },
+        {
+          "text": "Valutare di rimborsare tutti i **debiti ad alto tasso di interesse**, cioè con un tasso maggiore dell'€STR, partendo da quelli con il tasso più alto.",
+          "links": [
+            {
+              "label": "€STR attuale",
+              "url": "https://www.ecb.europa.eu/stats/financial_markets_and_interest_rates/euro_short-term_rate/html/index.en.html"
+            }
+          ]
+        },
+        {
+          "text": "Se il contratto di lavoro lo prevede, aderire al **fondo pensione negoziale** versando almeno il minimo per ottenere il contributo del datore di lavoro.",
+          "links": [
+            { "label": "Fondi pensione", "url": "/blog/fondi-pensione/" }
+          ]
+        },
+        {
+          "optional": true,
+          "text": "Valutare un'assicurazione sulla casa, se quella in cui si vive è di proprietà, e un'assicurazione sulla vita se il nucleo familiare dipende principalmente da un solo reddito.",
+          "links": [{ "label": "Assicurazioni", "url": "/blog/assicurazioni/" }]
+        },
+        {
+          "milestone": true,
+          "text": "Se sei arrivato qui dovresti essere al sicuro da imprevisti a breve, medio e lungo termine: puoi pensare agli **investimenti**.",
+          "links": [
+            {
+              "label": "Strategie di investimento",
+              "url": "/blog/strategie-investimento/"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "breve-termine",
+      "title": "Breve termine",
+      "tagline": "Soldi che servono entro un anno",
+      "color": "#facc15",
+      "steps": [
+        {
+          "text": "Questi strumenti sono utili quando il capitale serve **nel giro di pochi mesi o di un anno**: non conviene usare strumenti pensati per orizzonti più lunghi."
+        },
+        {
+          "text": "Se **non hai ancora una data certa** per l'utilizzo del capitale, puoi considerare conti deposito **svincolabili** in qualunque momento e senza penali.",
+          "links": [
+            {
+              "label": "Conti deposito (Finanza Online)",
+              "url": "https://forum.finanzaonline.com/threads/conti-deposito-foglio-excel-calcolo-interessi-e-rendimenti-confronto-e-strategie-cap-xxiii-info-post-1-e-2.2072876/"
+            }
+          ]
+        },
+        {
+          "text": "Un'alternativa ai conti deposito sono gli **ETF monetari** (ad esempio XEON o C3M), che però non hanno la garanzia interbancaria sulle somme versate e hanno rendimenti variabili.",
+          "links": [{ "label": "ETF monetari", "url": "/blog/etf-monetari/" }]
+        },
+        {
+          "text": "Se conosci già, almeno a grandi linee, **quando ti servirà il capitale**, puoi considerare i BOT in base a scadenze e importi previsti, o i BTP (e in generale i bond di Paesi white list) con scadenza entro 12 mesi."
+        }
+      ]
+    },
+    {
+      "id": "medio-termine",
+      "title": "Medio termine",
+      "tagline": "Obiettivi entro 10 anni",
+      "color": "#4ade80",
+      "steps": [
+        {
+          "text": "Con un orizzonte **inferiore ai 10 anni** per una spesa, si possono valutare strumenti a basso rischio con scadenza entro l'orizzonte: rendono di più, con la ragionevole certezza di riavere **almeno il capitale iniziale**."
+        },
+        {
+          "text": "In base alla propria propensione al rischio, si possono valutare conti deposito vincolati e/o titoli di stato con durata pari all'orizzonte temporale.",
+          "links": [{ "label": "Obbligazioni", "url": "/blog/obbligazioni/" }]
+        },
+        {
+          "text": "Per importi rilevanti, o per ridurre il più possibile i rischi, si possono valutare alternative come **scalette di bond** o **ETF a scadenza** di bond nazionali."
+        },
+        {
+          "optional": true,
+          "text": "Se l'orizzonte è abbastanza lungo (**oltre 5 anni**), si possono valutare anche portafogli con più asset, che hanno un rischio più alto ma storicamente si sono dimostrati adatti (Golden Butterfly, All Weather)."
+        }
+      ]
+    },
+    {
+      "id": "lungo-termine",
+      "title": "Lungo termine",
+      "tagline": "Far crescere il capitale nel tempo",
+      "color": "#60a5fa",
+      "steps": [
+        {
+          "text": "Se a questo punto hai ancora capitale da investire, puoi valutare strumenti a lungo termine, tipicamente **azioni** o prodotti sul mercato azionario."
+        },
+        {
+          "optional": true,
+          "text": "Valutare se conviene versare nel fondo pensione fino al **massimo deducibile**.",
+          "links": [
+            { "label": "Fondi pensione", "url": "/blog/fondi-pensione/" }
+          ]
+        },
+        {
+          "text": "Con un orizzonte **oltre i 10 anni**, in base alla propria propensione al rischio, si può investire in ETF azionari e in obbligazioni a scadenza più lunga.",
+          "links": [{ "label": "ETF", "url": "/blog/etf/" }]
+        },
+        {
+          "text": "Si suggerisce di considerare **ETF o index funds mondiali**, cioè che replicano indici di mercato diversificati a livello globale.",
+          "links": [{ "label": "Index funds", "url": "/blog/index-funds/" }]
+        },
+        {
+          "milestone": true,
+          "text": "Il miglior consiglio: una volta definito un piano coerente, **seguilo per anni**, lasciati prendere dalla noia, non cambiare continuamente idea e apri il broker il meno possibile. **In bocca al lupo!**"
+        }
+      ]
+    }
+  ]
+}

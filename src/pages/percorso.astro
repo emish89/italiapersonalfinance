@@ -1,0 +1,702 @@
+---
+import Card from '@components/generic/Card.astro';
+import Layout from '@layouts/Default.astro';
+import percorso from '../data/percorso.json';
+
+interface Step {
+  text: string;
+  optional?: boolean;
+  milestone?: boolean;
+  links?: { label: string; url: string }[];
+}
+
+const levels = percorso.levels.map((level, index) => ({
+  ...level,
+  number: index,
+  anchor: `livello-${index}`,
+  steps: (level.steps as Step[]).map((step, stepIndex) => ({
+    ...step,
+    id: `${level.id}-${stepIndex}`,
+  })),
+}));
+
+const totalSteps = levels.reduce(
+  (sum, level) => sum + level.steps.filter((step) => !step.milestone).length,
+  0,
+);
+
+// Plain text with **bold** only: escape everything, then add <strong>.
+const format = (text: string) =>
+  text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
+const isExternal = (url: string) => url.startsWith('http');
+
+const quiz = [
+  {
+    id: 'q1',
+    question:
+      'Ogni mese ti avanza qualcosa, cioè le entrate superano le spese?',
+    answers: [
+      { label: 'Sì', next: 'q2' },
+      { label: 'No, non sempre', level: 0 },
+    ],
+  },
+  {
+    id: 'q2',
+    question:
+      'Hai un fondo di emergenza di almeno 3 mesi di spese e nessun debito ad alto tasso?',
+    answers: [
+      { label: 'Sì', next: 'q3' },
+      { label: 'Non ancora', level: 1 },
+    ],
+  },
+  {
+    id: 'q3',
+    question: 'Quando ti serviranno i soldi che vuoi mettere da parte?',
+    answers: [
+      { label: 'Entro un anno, o non lo so ancora', level: 2 },
+      { label: 'Tra 1 e 10 anni', level: 3 },
+      { label: 'Tra più di 10 anni', level: 4 },
+    ],
+  },
+];
+---
+
+<Layout
+  title='Da dove inizio?'
+  pageTitle='Italia Personal Finance | Da dove inizio?'
+  description='Il percorso di Italia Personal Finance: cinque livelli, dalla gestione delle spese agli investimenti di lungo periodo. Trova il tuo punto di partenza e segui i passi, con i link agli articoli della wiki.'
+>
+  <main class='bg-pink-200 p-4 md:p-6 percorso'>
+    <div class='max-w-5xl mx-auto flex flex-col gap-10'>
+      <section id='intro'>
+        <Card color='#facc15' padded={true}>
+          <div class='flex flex-col gap-4 items-start'>
+            <span
+              class='sanchez text-sm bg-white border-2 border-black rounded-full px-3 py-1 shadow-[2px_2px_0_0_#000]'
+            >
+              Il percorso IPF
+            </span>
+            <h1 class='dm-serif text-5xl md:text-7xl leading-none'>
+              Da dove inizio?
+            </h1>
+            <p class='outfit text-lg md:text-2xl max-w-3xl'>
+              Cinque livelli, dalla gestione delle spese agli investimenti di
+              lungo periodo. Rispondi a qualche domanda per trovare il tuo punto
+              di partenza, oppure segui il percorso dall'inizio.
+            </p>
+            <div class='flex flex-wrap gap-4 mt-2'>
+              <a class='brutal-btn sanchez py-2 px-4!' href='#trova-livello'
+                >Trova il tuo livello</a
+              >
+              <a class='brutal-btn sanchez py-2 px-4!' href='#livello-0'
+                >Parti dall'inizio ↓</a
+              >
+              <a
+                class='brutal-btn sanchez py-2 px-4!'
+                href='/flowchart.png'
+                target='_blank'
+                rel='noopener'>Versione immagine ↗</a
+              >
+            </div>
+          </div>
+        </Card>
+      </section>
+
+      <nav aria-label='I cinque livelli del percorso'>
+        <ol class='grid grid-cols-1 md:grid-cols-5 gap-3 md:gap-4'>
+          {
+            levels.map((level) => (
+              <li class='overview-item' style={`--level: ${level.color}`}>
+                <a
+                  href={`#${level.anchor}`}
+                  class='overview-tile'
+                  data-overview={level.number}
+                >
+                  <span class='overview-number righteous'>{level.number}</span>
+                  <span class='flex flex-col'>
+                    <span class='font-bold poppins leading-tight'>
+                      {level.title}
+                    </span>
+                    <span class='text-sm poppins leading-tight'>
+                      {level.tagline}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </nav>
+
+      <section id='trova-livello' class='quiz' hidden>
+        <div class='quiz-card'>
+          <h2 class='dm-serif text-3xl md:text-4xl mb-1'>
+            Trova il tuo livello
+          </h2>
+          <p class='poppins text-sm mb-6'>
+            Al massimo tre domande, nessun dato lascia il tuo browser.
+          </p>
+          {
+            quiz.map((step, index) => (
+              <div
+                class='quiz-step'
+                data-step={step.id}
+                hidden={index !== 0}
+              >
+                <p class='poppins text-xs uppercase tracking-wide mb-2'>
+                  Domanda {index + 1}
+                </p>
+                <p class='outfit text-xl md:text-2xl mb-4'>{step.question}</p>
+                <div class='flex flex-wrap gap-3'>
+                  {step.answers.map((answer) => (
+                    <button
+                      type='button'
+                      class='brutal-btn sanchez py-2 px-4!'
+                      data-next={answer.next}
+                      data-level={answer.level}
+                    >
+                      {answer.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))
+          }
+          <div class='quiz-result' data-result hidden aria-live='polite'>
+            <p class='poppins text-xs uppercase tracking-wide mb-2'>
+              Il tuo punto di partenza
+            </p>
+            <p class='dm-serif text-3xl md:text-4xl mb-4' data-result-title>
+            </p>
+            <div class='flex flex-wrap gap-3'>
+              <a class='brutal-btn sanchez py-2 px-4!' data-result-link href='#livello-0'
+                >Vai al livello ↓</a
+              >
+              <button
+                type='button'
+                class='brutal-btn sanchez py-2 px-4!'
+                data-restart
+              >
+                Ricomincia
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class='progress-bar' data-progress hidden>
+        <div class='flex items-center justify-between gap-4 mb-2'>
+          <p class='poppins text-sm'>
+            <strong data-progress-count>0</strong> di {totalSteps} passi completati
+          </p>
+          <ol class='flex gap-1 md:gap-2' aria-label='Vai a un livello'>
+            {
+              levels.map((level) => (
+                <li style={`--level: ${level.color}`}>
+                  <a
+                    class='progress-chip righteous'
+                    href={`#${level.anchor}`}
+                    title={`Livello ${level.number}: ${level.title}`}
+                    data-chip={level.id}
+                  >
+                    {level.number}
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+        <div class='progress-track'>
+          <div class='progress-fill' data-progress-fill></div>
+        </div>
+      </div>
+
+      {
+        levels.map((level) => (
+          <section
+            id={level.anchor}
+            class='level'
+            style={`--level: ${level.color}`}
+            data-level-section={level.number}
+          >
+            <header class='flex items-center gap-4 mb-6'>
+              <span class='level-number righteous'>{level.number}</span>
+              <div>
+                <h2 class='dm-serif text-3xl md:text-5xl leading-none'>
+                  {level.title}
+                </h2>
+                <p class='outfit text-lg md:text-xl'>{level.tagline}</p>
+              </div>
+            </header>
+            <ol class='steps'>
+              {level.steps.map((step) => (
+                <li
+                  class:list={[
+                    'step',
+                    { 'step-optional': step.optional },
+                    { 'step-milestone': step.milestone },
+                  ]}
+                  data-step-id={step.milestone ? undefined : step.id}
+                >
+                  <span class='step-marker' aria-hidden='true'>
+                    {step.milestone ? '★' : ''}
+                  </span>
+                  <div class='step-card'>
+                    {step.optional && <span class='step-badge'>Opzionale</span>}
+                    <p class='poppins' set:html={format(step.text)} />
+                    {(step.links?.length || !step.milestone) && (
+                      <div class='flex flex-wrap items-center gap-3 mt-3'>
+                        {step.links?.map((link) => (
+                          <a
+                            class='brutal-btn sanchez text-sm'
+                            href={link.url}
+                            target={isExternal(link.url) ? '_blank' : undefined}
+                            rel={
+                              isExternal(link.url) ? 'noopener noreferrer' : undefined
+                            }
+                          >
+                            {link.label} {isExternal(link.url) ? '↗' : '→'}
+                          </a>
+                        ))}
+                        {!step.milestone && (
+                          <label class='step-check poppins text-sm' hidden>
+                            <input type='checkbox' data-check={step.id} />
+                            Fatto
+                          </label>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))
+      }
+
+      <section>
+        <Card color='#ffffff' padded={true}>
+          <div class='flex flex-col gap-3 poppins'>
+            <h2 class='dm-serif text-3xl'>Prima di partire</h2>
+            <p>
+              Questo percorso è un'indicazione generale scritta dalla community,
+              non una consulenza finanziaria: ogni situazione è diversa. Nel
+              dubbio, chiedi su
+              <a
+                class='underline'
+                href='https://www.reddit.com/r/ItaliaPersonalFinance/'
+                target='_blank'
+                rel='noopener noreferrer'>r/ItaliaPersonalFinance</a
+              >.
+            </p>
+            <p class='text-sm'>
+              Ispirato al flowchart di r/UKPersonalFinance, rielaborato dalla
+              community IPF. Vuoi proporre una modifica?
+              <a
+                class='underline'
+                href='https://github.com/emish89/italiapersonalfinance/blob/main/src/data/percorso.json'
+                target='_blank'
+                rel='noopener noreferrer'>Il contenuto è su GitHub</a
+              >.
+            </p>
+            <div data-reset-wrapper hidden>
+              <button
+                type='button'
+                class='brutal-btn sanchez text-sm mt-2'
+                data-reset
+              >
+                Azzera i passi completati
+              </button>
+            </div>
+          </div>
+        </Card>
+      </section>
+    </div>
+  </main>
+</Layout>
+
+<script>
+  const STORAGE_KEY = 'ipf-percorso-v1';
+
+  const loadDone = (): Set<string> => {
+    try {
+      return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]'));
+    } catch {
+      return new Set();
+    }
+  };
+  const saveDone = (done: Set<string>) => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...done]));
+    } catch {
+      // storage unavailable (private mode, blocked): progress just isn't kept
+    }
+  };
+
+  const done = loadDone();
+  const checks = [
+    ...document.querySelectorAll<HTMLInputElement>('input[data-check]'),
+  ];
+  const fill = document.querySelector<HTMLElement>('[data-progress-fill]');
+  const count = document.querySelector<HTMLElement>('[data-progress-count]');
+
+  const render = () => {
+    let completed = 0;
+    for (const check of checks) {
+      const id = check.dataset.check ?? '';
+      check.checked = done.has(id);
+      check.closest('.step')?.classList.toggle('is-done', check.checked);
+      if (check.checked) completed++;
+    }
+    if (count) count.textContent = String(completed);
+    if (fill) fill.style.width = `${(completed / checks.length) * 100}%`;
+    for (const chip of document.querySelectorAll<HTMLElement>('[data-chip]')) {
+      const levelChecks = checks.filter((check) =>
+        check.dataset.check?.startsWith(`${chip.dataset.chip}-`),
+      );
+      chip.classList.toggle(
+        'is-complete',
+        levelChecks.length > 0 && levelChecks.every((check) => check.checked),
+      );
+    }
+  };
+
+  for (const check of checks) {
+    check.addEventListener('change', () => {
+      const id = check.dataset.check ?? '';
+      if (check.checked) done.add(id);
+      else done.delete(id);
+      saveDone(done);
+      render();
+    });
+  }
+
+  document.querySelector('[data-reset]')?.addEventListener('click', () => {
+    done.clear();
+    saveDone(done);
+    render();
+  });
+
+  // Interactive parts are hidden until the script runs: without JS the page
+  // is a plain, fully readable list.
+  for (const element of document.querySelectorAll<HTMLElement>(
+    '.quiz, [data-progress], .step-check, [data-reset-wrapper]',
+  )) {
+    element.hidden = false;
+  }
+  render();
+
+  // Quiz
+  const steps = [...document.querySelectorAll<HTMLElement>('[data-step]')];
+  const result = document.querySelector<HTMLElement>('[data-result]');
+  const resultTitle = document.querySelector<HTMLElement>(
+    '[data-result-title]',
+  );
+  const resultLink = document.querySelector<HTMLAnchorElement>(
+    '[data-result-link]',
+  );
+
+  const highlight = (level: number | null) => {
+    for (const section of document.querySelectorAll<HTMLElement>(
+      '[data-level-section]',
+    )) {
+      section.classList.toggle(
+        'is-start',
+        Number(section.dataset.levelSection) === level,
+      );
+    }
+    for (const tile of document.querySelectorAll<HTMLElement>(
+      '[data-overview]',
+    )) {
+      tile.classList.toggle('is-start', Number(tile.dataset.overview) === level);
+    }
+  };
+
+  const showStep = (id: string | null) => {
+    for (const step of steps) step.hidden = step.dataset.step !== id;
+    if (result) result.hidden = id !== null;
+  };
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>(
+    '.quiz-step button',
+  )) {
+    button.addEventListener('click', () => {
+      const { next, level } = button.dataset;
+      if (next) {
+        showStep(next);
+        document
+          .querySelector<HTMLButtonElement>(`[data-step="${next}"] button`)
+          ?.focus();
+        return;
+      }
+      const number = Number(level);
+      const section = document.querySelector<HTMLElement>(
+        `[data-level-section="${number}"]`,
+      );
+      const title = section?.querySelector('h2')?.textContent?.trim() ?? '';
+      if (resultTitle) resultTitle.textContent = `Livello ${number}: ${title}`;
+      if (resultLink) resultLink.href = `#livello-${number}`;
+      showStep(null);
+      highlight(number);
+      resultLink?.focus();
+    });
+  }
+
+  document.querySelector('[data-restart]')?.addEventListener('click', () => {
+    highlight(null);
+    showStep('q1');
+    document.querySelector<HTMLButtonElement>('[data-step="q1"] button')?.focus();
+  });
+</script>
+
+<style>
+  .percorso {
+    --shadow: 4px 4px 0 0 #000;
+  }
+
+  .overview-item {
+    position: relative;
+  }
+  /* arrows between the overview tiles: down on mobile, right on desktop */
+  .overview-item:not(:last-child)::after {
+    content: '↓';
+    position: absolute;
+    left: 50%;
+    bottom: -0.95rem;
+    transform: translateX(-50%);
+    font-weight: 700;
+    z-index: 1;
+  }
+  @media (min-width: 768px) {
+    .overview-item:not(:last-child)::after {
+      content: '→';
+      left: auto;
+      right: -0.95rem;
+      bottom: auto;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+  }
+  .overview-tile {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 100%;
+    padding: 0.75rem;
+    background: var(--level);
+    border: 3px solid #000;
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow);
+    transition:
+      transform 150ms ease,
+      box-shadow 150ms ease;
+  }
+  .overview-tile:hover,
+  .overview-tile:focus-visible {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 0 #000;
+  }
+  .overview-tile.is-start {
+    outline: 4px solid #000;
+    outline-offset: 3px;
+  }
+  @media (min-width: 768px) {
+    .overview-tile {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+  }
+  .overview-number {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.5rem;
+    background: #fff;
+    border: 3px solid #000;
+    border-radius: 9999px;
+  }
+
+  .quiz-card {
+    background: #fff;
+    border: 3px solid #000;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    box-shadow: 7px 7px 0 0 #000;
+  }
+
+  .progress-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #fff;
+    border: 3px solid #000;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    box-shadow: var(--shadow);
+  }
+  .progress-track {
+    height: 0.75rem;
+    background: #f4f4f5;
+    border: 2px solid #000;
+    border-radius: 9999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #f87171, #fb923c, #facc15, #4ade80, #60a5fa);
+    background-size: 100vw 100%;
+    transition: width 300ms ease;
+  }
+  .progress-chip {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    background: #fff;
+    border: 2px solid #000;
+    border-radius: 9999px;
+  }
+  .progress-chip.is-complete {
+    background: var(--level);
+  }
+
+  .level {
+    scroll-margin-top: 6rem;
+  }
+  .level-number {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    font-size: 2.25rem;
+    background: var(--level);
+    border: 3px solid #000;
+    border-radius: 9999px;
+    box-shadow: var(--shadow);
+  }
+  .level.is-start .level-number {
+    outline: 4px solid #000;
+    outline-offset: 4px;
+  }
+
+  .steps {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-left: 1.75rem;
+  }
+  /* the line connecting the steps */
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    left: 0;
+    border-left: 4px dashed #000;
+  }
+  .step {
+    position: relative;
+    padding-left: 2rem;
+  }
+  .step-marker {
+    position: absolute;
+    left: -0.85rem;
+    top: 1rem;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    font-size: 0.9rem;
+    background: #fff;
+    border: 3px solid #000;
+    border-radius: 9999px;
+  }
+  .step-card {
+    position: relative;
+    background: #fff;
+    border: 3px solid #000;
+    border-radius: 0.5rem;
+    padding: 1rem 1.25rem;
+    box-shadow: var(--shadow);
+    transition: background-color 200ms ease;
+  }
+  .step-optional .step-card {
+    border-style: dashed;
+    background: #fafafa;
+  }
+  .step-milestone .step-card {
+    background: var(--level);
+    font-size: 1.05rem;
+  }
+  .step.is-done .step-card {
+    background: color-mix(in srgb, var(--level) 25%, #fff);
+  }
+  .step-milestone .step-marker {
+    background: var(--level);
+  }
+  .step.is-done .step-marker {
+    background: var(--level);
+  }
+  .step.is-done .step-marker::after {
+    content: '✓';
+    font-weight: 700;
+  }
+  .step-badge {
+    position: absolute;
+    top: -0.85rem;
+    right: 1rem;
+    padding: 0 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: var(--level);
+    border: 2px solid #000;
+    border-radius: 0.25rem;
+    transform: rotate(2deg);
+  }
+  .step-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-left: auto;
+    cursor: pointer;
+  }
+  .step-check[hidden] {
+    display: none;
+  }
+  .step-check input {
+    width: 1.15rem;
+    height: 1.15rem;
+    accent-color: #000;
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .overview-tile,
+    .progress-fill,
+    .step-card {
+      transition: none;
+    }
+  }
+
+  @media print {
+    .quiz,
+    .progress-bar,
+    .step-check,
+    [data-reset-wrapper] {
+      display: none;
+    }
+  }
+</style>
