@@ -4,6 +4,8 @@ module.exports = {
   ...require('prettier-config-standard'),
   //pluginSearchDirs: [__dirname],
   plugins: [require.resolve('prettier-plugin-astro')],
+  // keep in sync with compressHTML in astro.config.ts
+  astroCompressHTML: true,
   overrides: [
     {
       files: '*.*',
