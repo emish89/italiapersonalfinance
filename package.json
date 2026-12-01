@@ -52,7 +52,7 @@
     "globals": "^17.15.0",
     "prettier": "3.10.1",
     "prettier-config-standard": "7.0.0",
-    "prettier-plugin-astro": "0.14.1",
+    "prettier-plugin-astro": "1.1.2",
     "sharp": "0.35.6",
     "unocss": "66.13.0"
   },
