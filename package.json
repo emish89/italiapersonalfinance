@@ -42,7 +42,7 @@
     "satori-html": "0.3.2"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.10",
     "@iconify-json/logos": "1.2.21",
     "@iconify-json/uil": "1.2.3",
     "@resvg/resvg-js": "2.6.2",
