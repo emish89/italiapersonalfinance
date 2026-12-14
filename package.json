@@ -27,7 +27,7 @@
     "@astrojs/rss": "4.0.20",
     "@astrojs/sitemap": "3.7.7",
     "@eliancodes/brutal-ui": "1.0.0",
-    "@types/react": "19.3.3",
+    "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@unocss/astro": "66.14.0",
     "astro": "^7.4.14",
