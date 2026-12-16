@@ -44,7 +44,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
     "@iconify-json/logos": "1.2.21",
-    "@iconify-json/uil": "1.2.3",
+    "@iconify-json/uil": "1.2.4",
     "@resvg/resvg-js": "2.6.2",
     "@unocss/reset": "66.14.0",
     "sharp": "0.35.6",
