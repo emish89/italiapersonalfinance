@@ -25,7 +25,7 @@
     "@astrojs/partytown": "2.1.9",
     "@astrojs/react": "^7.1.9",
     "@astrojs/rss": "4.0.20",
-    "@astrojs/sitemap": "3.7.7",
+    "@astrojs/sitemap": "3.7.8",
     "@eliancodes/brutal-ui": "1.0.0",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
